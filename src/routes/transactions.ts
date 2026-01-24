@@ -28,7 +28,7 @@ export async function transactionsRoutes(app: FastifyInstance) {
     },
     async (request) => {
       const getTransactionParamsSchema = z.object({
-        id: z.uuid(),
+        id: z.string().uuid(),
       })
 
       const { id } = getTransactionParamsSchema.parse(request.params)
